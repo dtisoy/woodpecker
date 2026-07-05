@@ -1,11 +1,10 @@
-
-
-def mostrar_menu_principal(existe_entre = False):
-    title ="¡Bienvenido a woodpecker!" 
-    margen = "="*(len(title)+16)
+def mostrar_menu_principal(existe_entre=False):
+    opciones_disponibles = ["1", "2", "q"]
+    title = "¡Bienvenido a woodpecker!"
+    margen = "=" * (len(title) + 16)
     print()
     print(margen)
-    print("\t"+title.upper())
+    print("\t" + title.upper())
     print(margen)
     print()
 
@@ -13,8 +12,16 @@ def mostrar_menu_principal(existe_entre = False):
     if existe_entre:
         print("2. Iniciar sesión de puzzles (ciclo actual)")
     print()
-    print("Presionar cualquier tecla para salir")
+    print("Presionar 'q' para salir")
     print()
+    while True:
+        opcion = input("Seleccione una opción: ")
+        if opcion in opciones_disponibles:
+            return opcion
+        else:
+            mensaje = "[x] seleccione una opcion correcta..."
+            print(mensaje)
+            print()
 
 
 def mostrar_advertencia():
