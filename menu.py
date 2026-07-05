@@ -15,7 +15,13 @@ def mostrar_menu_principal(existe_entre = False):
     print()
     print("Presionar cualquier tecla para salir")
     print()
-    opcion = input("Seleccione una opción: ")
 
-    return opcion
 
+def mostrar_advertencia():
+    print()
+    print("¡¡¡¡advertencia!!!!!".upper())
+    print()
+    print("¡Esta acción eliminara cualquier progreso actual!")
+    continuar = input("¿Desea continuar? (N/s): ")
+    print()
+    return True if continuar.lower() == "s" else False
