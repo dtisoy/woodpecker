@@ -1,16 +1,24 @@
 # Woodpecker Chess Trainer
 
-A small command-line tool for chess puzzle training using the **Woodpecker Method** and a puzzle set from [Lichess](https://lichess.org/training/dashboard/30/dashboard).
+A lightweight, open-source **Python chess puzzle trainer** for practicing the **Woodpecker Method** with Lichess puzzles. Train chess tactics with spaced repetition: solve puzzles, track your progress locally, and repeat the puzzles you solved over progressively shorter training cycles.
 
-## How it works
+This command-line chess training app runs with Python 3.10+ and has no third-party package dependencies.
 
-The Woodpecker Method is a type of spaced repetition for chess puzzles:
+## Features
 
-1. Start a new training cycle and solve as many puzzles as possible during the allotted time.
-2. Complete the cycle and begin the next cycle with fewer days and only the puzzles solved in the previous cycle.
-3. Continue repeating the set at shorter intervals until the final cycle is finished.
+- Practice chess tactics using a local CSV puzzle set sourced from Lichess.
+- Follow a six-cycle Woodpecker Method schedule, from four weeks down to one day.
+- Resume a training session from your saved puzzle progress.
+- Open each puzzle directly on Lichess.
+- Keep training-cycle progress locally in `historial_ciclos`.
 
-The included cycle schedule is:
+## How the Woodpecker Method works
+
+The Woodpecker Method is a spaced-repetition approach to chess puzzles:
+
+1. Start a training cycle and solve as many puzzles as possible during the allotted time.
+2. In the next cycle, repeat only the puzzles solved in the previous cycle, over a shorter period.
+3. Continue repeating the set at shorter intervals until the final cycle is complete.
 
 | Cycle | Duration |
 | --- | --- |
@@ -21,47 +29,41 @@ The included cycle schedule is:
 | 5 | 3 days |
 | 6 | 1 day |
 
-Training progress is saved locally in `historial_ciclos`, including the cycle number, start and end dates, and the number of solved puzzles.
-
 ## Requirements
 
 - Python 3.10 or newer
-- A CSV puzzle file named `filtered_puzzles.csv`
+- `filtered_puzzles.csv` in the repository directory
 
-The repository does not require third-party Python packages.
+No third-party Python packages are required.
 
 ## Run
 
-From the repository directory:
+From the repository directory, run:
 
 ```bash
 python main.py
 ```
 
-The menu lets you:
+The menu lets you create a new training cycle, resume the current cycle, or quit. Creating a new cycle resets saved progress; the program asks for confirmation first.
 
-- Create a new training cycle
-- Resume the current training cycle
-- Quit the program
+During a session, the program displays each puzzle's number, Elo rating, themes, and Lichess link. Press Enter to continue or enter `q` to save progress and end the session.
 
-Creating a new training cycle resets the saved progress. The program asks for confirmation before doing so.
+## Puzzle data and progress
 
-## Training session
+`filtered_puzzles.csv` contains the puzzle IDs, ratings, and themes used by the trainer. Puzzle IDs are turned into direct Lichess training links. Training progress is saved locally in `historial_ciclos`; neither file should contain personal information in a contribution.
 
-During a session, the program displays the puzzle number, Elo rating, themes, and a direct Lichess link:
+## Contributing
 
-```text
-Puzzle 1/200 | Elo: 1491 | Theme: advantage/endgame/short
-Link: https://lichess.org/training/0000D
-```
+Contributions are welcome! Bug fixes, tests, documentation improvements, and ideas for improving the training experience are all appreciated. If you have a larger change in mind, open an issue first so we can discuss the approach.
 
-Press Enter to continue to the next puzzle, or enter `q` to save your progress and finish the session.
+1. Fork the repository and create a branch for your change.
+2. Keep the change focused and explain why it is useful.
+3. Run `python main.py` and manually check the affected flow. Automated tests are not set up yet.
+4. Open a pull request with a concise summary and steps to verify it.
 
-## Puzzle data
+Please do not commit personal training progress or unrelated generated files.
 
-`filtered_puzzles.csv` contains the puzzle IDs, ratings, and themes used by the trainer. Each puzzle ID is converted into a Lichess training URL by `administrador_ciclos.py`.
-
-## Files
+## Project files
 
 - `main.py` — application entry point and main menu flow
 - `menu.py` — terminal menu and confirmation prompts
